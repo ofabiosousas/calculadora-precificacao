@@ -1,0 +1,486 @@
+/* ==========================================================================
+   PrecificaPro — Custom Styles, Dark SaaS Theme & Print/PDF Layout
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Panels & Cards */
+.card-panel {
+  background: linear-gradient(180deg, rgba(17, 23, 36, 0.94) 0%, rgba(13, 17, 26, 0.96) 100%);
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.03) inset,
+    0 12px 32px -16px rgba(0, 0, 0, 0.7);
+}
+
+.hero-card {
+  background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 55%),
+    linear-gradient(160deg, #121a2a 0%, #0b101b 100%);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 1.15rem;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 20px 45px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(16, 185, 129, 0.08);
+}
+
+.hero-card.state-warning {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 55%),
+    linear-gradient(160deg, #171925 0%, #0b101b 100%);
+}
+
+.hero-card.state-danger {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: radial-gradient(circle at top right, rgba(244, 63, 94, 0.16), transparent 55%),
+    linear-gradient(160deg, #1c131d 0%, #0b101b 100%);
+}
+
+.kpi-card {
+  background: rgba(13, 17, 26, 0.92);
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  border-radius: 0.95rem;
+  padding: 1rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.kpi-card:hover {
+  border-color: rgba(100, 116, 139, 0.7);
+}
+
+/* Step Badge */
+.step-badge {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.55rem;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Inputs, Selects & Textareas (Dark Mode High Contrast) */
+.input-field {
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.875rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  outline: none;
+}
+
+body input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+body select,
+body textarea,
+.input-field {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  caret-color: #f8fafc;
+  outline: none;
+}
+
+body input:not([type="range"]):not([type="checkbox"]):not([type="radio"])::placeholder,
+body textarea::placeholder,
+.input-field::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+body select option {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+body input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):hover,
+body select:hover,
+body textarea:hover,
+.input-field:hover {
+  border-color: #475569;
+}
+
+body input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):focus,
+body select:focus,
+body textarea:focus,
+.input-field:focus {
+  border-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+/* Force Dark Mode on Browser Autofill */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:active {
+  -webkit-text-fill-color: #f8fafc !important;
+  -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important;
+  box-shadow: 0 0 0 1000px #1e293b inset !important;
+  background-color: #1e293b !important;
+  border-color: #334155;
+  caret-color: #f8fafc !important;
+  transition: background-color 999999s ease-in-out 0s;
+}
+
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f8fafc !important;
+  -webkit-box-shadow: 0 0 0 1000px #1e293b inset, 0 0 0 3px rgba(52, 211, 153, 0.22) !important;
+  box-shadow: 0 0 0 1000px #1e293b inset, 0 0 0 3px rgba(52, 211, 153, 0.22) !important;
+  background-color: #1e293b !important;
+  border-color: #34d399 !important;
+  caret-color: #f8fafc !important;
+  transition: background-color 999999s ease-in-out 0s;
+}
+
+input:autofill,
+textarea:autofill,
+select:autofill {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+/* Remove number spinners for cleaner SaaS inputs */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Segmented Buttons */
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.seg-btn:hover {
+  color: #e2e8f0;
+}
+
+.seg-btn-active {
+  background: linear-gradient(180deg, #1d273b 0%, #151d2d 100%);
+  color: #ffffff;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.mini-seg-btn {
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  transition: all 0.16s ease;
+  cursor: pointer;
+}
+
+.mini-seg-btn:hover {
+  color: #e2e8f0;
+}
+
+.mini-seg-active {
+  background-color: #1e293b;
+  color: #34d399;
+}
+
+/* Preset Chips */
+.preset-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 9999px;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(71, 85, 105, 0.55);
+  color: #cbd5e1;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.preset-chip:hover {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #6ee7b7;
+}
+
+/* Custom Range Slider */
+.custom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #1e293b;
+  outline: none;
+  cursor: pointer;
+}
+
+.custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #34d399;
+  border: 2px solid #07090f;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.custom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.32);
+}
+
+.custom-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #34d399;
+  border: 2px solid #07090f;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+  cursor: pointer;
+}
+
+/* Donut segments smooth transition */
+#donut-segments circle {
+  transition: stroke-dasharray 0.35s ease, stroke-dashoffset 0.35s ease;
+}
+
+/* Toast visible state */
+#toast.toast-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090c14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* ==========================================================================
+   Print / Export PDF Styles — Clean Ink-Friendly Executive Sheet
+   ========================================================================== */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    color: #0f172a;
+  }
+
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+
+  .print-brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+
+  .print-sub {
+    font-size: 11px;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .print-meta {
+    text-align: right;
+    font-size: 11px;
+    color: #334155;
+  }
+
+  .print-hero {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .print-price {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 28px;
+    font-weight: 800;
+    color: #047857;
+  }
+
+  .print-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .print-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #ffffff;
+  }
+
+  .print-box-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    font-weight: 700;
+  }
+
+  .print-box-val {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 4px;
+  }
+
+  .print-box-sub {
+    font-size: 10px;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .print-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #334155;
+    margin: 16px 0 8px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+
+  .print-table th,
+  .print-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+  }
+
+  .print-table th {
+    background: #f1f5f9;
+    font-weight: 700;
+    font-size: 11px;
+    color: #334155;
+  }
+
+  .print-table td.num,
+  .print-table th.num {
+    text-align: right;
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  .print-alert {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    border: 1px solid #f59e0b;
+    background: #fffbeb;
+    color: #92400e;
+  }
+
+  .print-footer {
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 10px;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+}
